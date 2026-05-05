@@ -10,7 +10,7 @@ class KanbanTaskSerializer(serializers.ModelSerializer):
     class Meta:
         model = KanbanTask
         fields = [
-            "id", "title", "description", "status", "created_by", "created_by_username",
+            "id", "title", "description", "status", "position", "created_by", "created_by_username",
             "assigned_to", "assigned_to_username", "created_at", "updated_at"
         ]
         read_only_fields = ["id", "created_by", "created_by_username", "created_at", "updated_at"]
