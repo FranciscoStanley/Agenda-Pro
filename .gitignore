@@ -37,6 +37,7 @@ Thumbs.db
 
 # Ignore frontend build artifacts
 frontend/build/
+frontend/.git_embedded_backup/
 
 # Ignore backend artifacts
 backend/static/
