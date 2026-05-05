@@ -1,0 +1,43 @@
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+venv/
+.env
+.env.*
+
+# Django
+/static/
+/media/
+
+# Node
+node_modules/
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+/build/
+/dist/
+
+# Logs
+*.log
+
+# Others
+*.bak
+*.swp
+.idea/
+
+# Ignore frontend build artifacts
+frontend/build/
+
+# Ignore backend artifacts
+backend/static/
+backend/media/

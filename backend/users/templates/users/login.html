@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body { background: #f4f6fc; font-family: Arial, sans-serif; }
+        .login-box {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #1976d233;
+            max-width: 350px;
+            margin: 80px auto;
+            padding: 32px 24px;
+        }
+        h2 { color: #1976d2; text-align: center; }
+        label { color: #1976d2; }
+        input[type=text], input[type=password] {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 16px 0;
+            border: 1px solid #1976d2;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover { background: #1251a3; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Login</h2>
+        <form method="post" action="/api/login/">
+            {% csrf_token %}
+            <label for="username">Usuário</label>
+            <input type="text" id="username" name="username" required>
+            <label for="password">Senha</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+</body>
+</html>
