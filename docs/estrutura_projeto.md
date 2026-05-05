@@ -25,34 +25,46 @@ Este documento explica a função de cada arquivo principal do seu projeto Djang
 ## Estrutura
 
 ```
-manage.py
-app_django/
-├── __init__.py
-├── asgi.py
-├── settings.py
-├── urls.py
-├── wsgi.py
+django/
+├── backend/
+│   ├── app_django/
+│   ├── core/
+│   ├── infrastructure/
+│   ├── users/
+│   ├── manage.py
+│   ├── requirements.txt
+│   └── Dockerfile
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── Dockerfile
+├── docs/
+└── docker-compose.yml
 ```
 
 
-### Descrição dos Arquivos
+### Descrição dos Arquivos Principais
 
-- **manage.py**
-  - Utilitário de linha de comando do Django para tarefas administrativas, como rodar o servidor, aplicar migrações, criar apps, entre outros. Deve ser executado a partir da raiz do projeto.
+- **backend/manage.py**
+  - Utilitário de linha de comando do Django para tarefas administrativas, como rodar o servidor, aplicar migrações e criar superusuários.
 
-- **__init__.py**
-  - Torna o diretório `app_django` um pacote Python. Geralmente está vazio, mas pode ser usado para inicializações do pacote.
+- **backend/app_django/**
+  - Configuração principal do projeto Django, incluindo `settings.py`, `urls.py`, `wsgi.py` e `asgi.py`.
 
-- **asgi.py**
-  - Configuração para o servidor ASGI (Asynchronous Server Gateway Interface). Permite que o Django rode aplicações assíncronas e serve como ponto de entrada para servidores ASGI.
+- **backend/users/**
+  - App principal com autenticação, gestão de usuários, agenda, kanban, serializers, views e rotas da API.
 
-- **settings.py**
-  - Arquivo principal de configuração do projeto. Define banco de dados, apps instalados, middlewares, configurações de internacionalização, arquivos estáticos, etc.
+- **backend/core/**
+  - Regras de domínio e contratos de negócio.
 
-- **urls.py**
-  - Define o roteamento de URLs do projeto. Aqui você mapeia quais URLs chamam quais views.
+- **backend/infrastructure/**
+  - Implementações concretas de infraestrutura, como repositórios ORM.
 
-- **wsgi.py**
-  - Configuração para o servidor WSGI (Web Server Gateway Interface). Serve como ponto de entrada para servidores WSGI, como Gunicorn ou uWSGI, em produção.
+- **frontend/src/**
+  - Código da interface React, incluindo páginas, contexto de autenticação, serviços e estilos globais.
+
+- **docker-compose.yml**
+  - Orquestra a subida conjunta do backend Django e do frontend React publicado por Nginx.
 
 ---

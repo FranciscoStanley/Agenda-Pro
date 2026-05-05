@@ -18,6 +18,18 @@ Na raiz do projeto:
 docker compose up --build
 ```
 
+Para subir em segundo plano:
+
+```bash
+docker compose up --build -d
+```
+
+Para parar os containers:
+
+```bash
+docker compose down
+```
+
 ## Endereços
 
 - Frontend: `http://localhost:3000`
@@ -28,6 +40,15 @@ docker compose up --build
 ## Persistência
 
 O banco SQLite fica persistido no volume nomeado `backend_data`.
+
+## Mapeamento de portas
+
+No `docker-compose.yml`, o formato é `HOST:CONTAINER`.
+
+- `8000:8000` no backend significa API acessível em `http://localhost:8000`
+- `3000:80` no frontend significa interface acessível em `http://localhost:3000`
+
+O frontend usa Nginx internamente na porta `80`, mas externamente continua exposto na porta `3000`.
 
 ## Variáveis usadas no backend
 
@@ -49,3 +70,4 @@ O banco SQLite fica persistido no volume nomeado `backend_data`.
 - O `docker-compose.yml` já sobe o backend com `migrate` automático antes do `runserver`.
 - O frontend é publicado por Nginx em modo estático, sem depender de `npm start` em runtime.
 - Para produção, troque `DJANGO_SECRET_KEY` e revise `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS` e CORS/CSRF.
+- O frontend consome a API pela variável `REACT_APP_API_BASE_URL`, definida no build da imagem.
